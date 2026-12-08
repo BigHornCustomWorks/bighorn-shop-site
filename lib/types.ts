@@ -40,6 +40,8 @@ export type SignDesign = {
   id: string;
   name: string;
   image: string;
+  /** Optional group heading on the Signs page, such as "Wildlife" or "Ranch". */
+  category?: string;
   sizes: SignDesignSize[];
 };
 

@@ -1423,6 +1423,7 @@ button.mc-stat { font: inherit; color: inherit; }
   background: #1b2830;
 }
 .sign-design h3 { margin: 0; }
+.sign-design-group { margin: 22px 0 0; }
 .sign-design .btn { width: 100%; }
 .sign-design .btn:disabled { opacity: 0.55; cursor: not-allowed; }
 .mc-quote-photo {
