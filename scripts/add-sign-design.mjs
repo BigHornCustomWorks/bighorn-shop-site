@@ -221,11 +221,16 @@ async function add(v) {
     sizes = v.size.map((spec, i) => {
       const s = parseSize(spec, art.aspect);
       const label = (v.label?.[i] || "").trim().slice(0, 60);
-      return { id: `size_${i + 1}`, label, ...s };
+      // Id comes from the dimensions, not the position, so a cart saved before a
+      // --replace either still points at the same size or no longer matches at all.
+      const id = `in${String(s.widthIn).replace(".", "_")}x${String(s.heightIn).replace(".", "_")}`;
+      return { id, label, ...s };
     });
   } catch (err) {
     fail(err.message);
   }
+  const ids = new Set(sizes.map((s) => s.id));
+  if (ids.size !== sizes.length) fail("two sizes have the same width and height");
   for (const s of sizes) {
     const ratio = s.widthIn / s.heightIn / art.aspect;
     if (ratio < 0.92 || ratio > 1.08) {

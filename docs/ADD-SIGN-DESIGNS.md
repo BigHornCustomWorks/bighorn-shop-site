@@ -63,6 +63,9 @@ out through Stripe like any other order.
   sports, brand logos, candidates) unless Clint confirms in writing that he has
   the rights to sell that specific design.
 - Keep ids stable once a design is live: carts and order history refer to them.
+  Size ids come from the dimensions, so changing a size's price keeps carts
+  working, while changing its dimensions makes old cart lines unavailable
+  (the customer is asked to re-add) instead of checking out the wrong sign.
 - Designs added in Master Control (Signs tab) still work and appear first. If a
   Master Control design has the same id as a file design, Master Control wins.
 - Up to 400 designs in the file, 8 sizes each.
