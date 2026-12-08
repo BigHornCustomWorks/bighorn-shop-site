@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "test": "node --test tests/shipping.test.mjs tests/order-history.test.mjs tests/service-lead.test.mjs tests/digital-delivery.test.mjs tests/digital-sections.test.mjs tests/download-upload.test.mjs tests/receipt.test.mjs tests/payment-quote.test.mjs tests/order-notice.test.mjs tests/sign-designs.test.mjs tests/sign-category.test.mjs tests/kind-categories.test.mjs tests/vercel-analytics.test.mjs"
+    "test": "node --test tests/shipping.test.mjs tests/order-history.test.mjs tests/service-lead.test.mjs tests/digital-delivery.test.mjs tests/digital-sections.test.mjs tests/download-upload.test.mjs tests/receipt.test.mjs tests/payment-quote.test.mjs tests/order-notice.test.mjs tests/sign-designs.test.mjs tests/file-sign-designs.test.mjs tests/sign-category.test.mjs tests/kind-categories.test.mjs tests/vercel-analytics.test.mjs",
+    "add-design": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/add-sign-design.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1158.0",
@@ -24,6 +25,7 @@
     "@types/nodemailer": "^8.0.1",
     "@types/react": "^19.1.12",
     "@types/react-dom": "^19.1.9",
+    "sharp": "^0.35.6",
     "typescript": "^5.9.2"
   }
 }

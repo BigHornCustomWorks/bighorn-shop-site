@@ -108,6 +108,16 @@ Dashboard. Stripe prices must carry `tax_behavior`, which is write-once — a
 price created without it breaks the whole session, so the catalog sync
 recreates any price missing it and records `stripeTaxBehavior` on the product.
 
+## Sign designs from files
+
+Ready-to-cut designs can come from two places, merged by `allSignDesigns()`
+(`lib/file-sign-designs.ts`): Master Control (store document, max 40) first,
+then `content/sign-designs.json` (max 400) with previews in
+`public/sign-designs/`. `npm run add-design` converts an SVG/PNG into a
+preview and adds the entry; it refuses sizes over the 24 × 32 in plasma table.
+Checkout prices file designs from the same merged list. Process for the AI
+Website Manager: `docs/ADD-SIGN-DESIGNS.md`.
+
 ## Uploads
 
 Vercel caps any request passing through a serverless function at 4.5 MB.
