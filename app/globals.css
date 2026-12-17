@@ -1653,3 +1653,78 @@ button.mc-stat { font: inherit; color: inherit; }
     border: 0;
   }
 }
+
+/* Homepage header: "Leave us a review" Google review button */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+.header-actions + .nav { margin-left: 12px; }
+.header-review {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  background: var(--spark);
+  border: 1px solid var(--spark);
+  color: #111;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+.header-review:hover,
+.header-review:focus-visible {
+  background: var(--bronze-2);
+  border-color: var(--bronze-2);
+  color: #111;
+}
+/* Desktop/tablet: keep the brand name on one line next to the new button */
+@media (min-width: 861px) {
+  .site-header:has(.header-review) .brand { flex-shrink: 0; }
+}
+/* Mid-size desktops: slightly tighter gaps so the nav stays on one line */
+@media (min-width: 861px) and (max-width: 1100px) {
+  .site-header:has(.header-review) .nav { gap: 10px 12px; }
+  .site-header:has(.header-review) .header-review { padding: 8px 10px; }
+}
+/* Homepage only, 861-1000px: use the Menu button layout so the review button doesn't crowd the nav */
+@media (min-width: 861px) and (max-width: 1000px) {
+  .site-header:has(.header-review) .nav-toggle { display: block; }
+  .site-header:has(.header-review) .nav {
+    display: none;
+    position: absolute;
+    right: 12px;
+    top: 76px;
+    background: #fffdf8;
+    border: 1px solid var(--rule);
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px;
+    min-width: 200px;
+    margin-left: 0;
+  }
+  .site-header:has(.header-review) .nav.open { display: flex; }
+  .site-header:has(.header-review) .nav-group { display: flex; flex-direction: column; gap: 8px; }
+  .site-header:has(.header-review) .nav-sub {
+    display: flex;
+    position: static;
+    margin: 0;
+    padding: 0 0 0 12px;
+    min-width: 0;
+    background: none;
+    border: 0;
+  }
+}
+/* Phones: button + Menu drop to their own row under the logo, so nothing overlaps */
+@media (max-width: 560px) {
+  .site-header:has(.header-review) .header-inner { flex-wrap: wrap; row-gap: 8px; }
+  .site-header:has(.header-review) .header-actions {
+    flex-basis: 100%;
+    justify-content: flex-end;
+    margin-left: 0;
+  }
+  .site-header:has(.header-review) .nav { top: 100%; }
+}

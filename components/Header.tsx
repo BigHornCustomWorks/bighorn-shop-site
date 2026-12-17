@@ -1,14 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
+import { safeUrl } from "@/lib/sanitize";
 import { useCart } from "./CartProvider";
 import { SERVICE_PAGES } from "@/lib/seo";
 import type { SiteCopy } from "@/lib/types";
 
+const GOOGLE_REVIEW_URL = "https://g.page/r/CbSh6uJ17tZ-EAI/review";
+
 export function Header({ site }: { site: SiteCopy }) {
   const { count } = useCart();
   const [open, setOpen] = useState(false);
+  const isHome = (usePathname() || "/") === "/";
+  const reviewUrl = safeUrl(site.googleReviewUrl) || GOOGLE_REVIEW_URL;
 
   return (
     <header className="site-header">
@@ -20,9 +26,24 @@ export function Header({ site }: { site: SiteCopy }) {
             <span className="brand-sub">{site.location}</span>
           </span>
         </Link>
-        <button className="nav-toggle" type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
-          Menu
-        </button>
+        <div className="header-actions">
+          {isHome ? (
+            <a
+              className="header-review"
+              href={reviewUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              title="Leave a Google review for Big Horn Custom Works"
+              aria-label="Leave us a review on Google (opens in a new tab)"
+              onClick={() => setOpen(false)}
+            >
+              <span aria-hidden="true">★</span> Leave us a review
+            </a>
+          ) : null}
+          <button className="nav-toggle" type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open}>
+            Menu
+          </button>
+        </div>
         <nav className={open ? "nav open" : "nav"} onClick={() => setOpen(false)}>
           <Link href="/signs">Signs</Link>
           <Link href="/physical">Physical</Link>
