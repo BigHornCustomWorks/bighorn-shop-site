@@ -5,6 +5,7 @@ import { SignDesigns } from "@/components/SignDesigns";
 import { SignShippingCalculator } from "@/components/SignShippingCalculator";
 import { SignsCustom } from "@/components/SignsCustom";
 import { pageMeta } from "@/lib/seo";
+import { allSignDesigns } from "@/lib/file-sign-designs";
 import { readStore, signCategoryDoors } from "@/lib/store";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -87,7 +88,7 @@ export default async function SignsPage() {
         pickupLabel={store.site.pickupLabel || "Local pickup — Sheridan, WY"}
       />
 
-      <SignDesigns designs={signs.designs || []} />
+      <SignDesigns designs={allSignDesigns(store)} />
 
       {signs.visible ? (
         <SignsCustom

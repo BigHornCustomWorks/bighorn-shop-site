@@ -1,4 +1,5 @@
 import { asInt, cleanStr } from "./sanitize";
+import { allSignDesigns } from "./file-sign-designs";
 import { designSlug, lookupDesignSize, parseDesignCart, sizeLabel } from "./sign-designs";
 import { signParcel } from "./shipping";
 import type { Product, ShopStore, SignDesign, SignDesignSize } from "./types";
@@ -60,7 +61,7 @@ export function unavailableDesign(store: ShopStore, rows: unknown): boolean {
   return itemsIn.some((row: { productId?: string }) => {
     const designRef = parseDesignCart(cleanStr(row?.productId));
     if (!designRef) return false;
-    return !lookupDesignSize(store.metalSigns.designs, designRef.designId, designRef.sizeId);
+    return !lookupDesignSize(allSignDesigns(store), designRef.designId, designRef.sizeId);
   });
 }
 
@@ -70,7 +71,7 @@ export function resolveCartItems(store: ShopStore, rows: unknown): CartItem[] {
     .map((row: { productId?: string; quantity?: number; variant?: string }) => {
       const designRef = parseDesignCart(cleanStr(row?.productId));
       if (designRef) {
-        const found = lookupDesignSize(store.metalSigns.designs, designRef.designId, designRef.sizeId);
+        const found = lookupDesignSize(allSignDesigns(store), designRef.designId, designRef.sizeId);
         if (!found) return null;
         return {
           product: designCheckoutProduct(store, found.design, found.size),

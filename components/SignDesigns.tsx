@@ -4,12 +4,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useCart } from "./CartProvider";
 import { formatUsd } from "@/lib/money";
-import { designCartId, designsForSale, saleSizes, sizeLabel } from "@/lib/sign-designs";
+import { designCartId, designsForSale, groupDesigns, saleSizes, sizeLabel } from "@/lib/sign-designs";
 import type { SignDesign, SignDesignSize } from "@/lib/types";
 
 export function SignDesigns({ designs }: { designs: SignDesign[] }) {
   const ready = designsForSale(designs);
   if (!ready.length) return null;
+  const groups = groupDesigns(ready);
+  const headed = groups.some((group) => group.category);
 
   return (
     <section style={{ marginTop: 28 }}>
@@ -19,11 +21,16 @@ export function SignDesigns({ designs }: { designs: SignDesign[] }) {
         These designs are ready to cut in the sizes and prices listed. Add one to the cart, then choose shipping or
         free pickup in Sheridan.
       </p>
-      <div className="sign-designs">
-        {ready.map((design) => (
-          <DesignCard key={design.id} design={design} />
-        ))}
-      </div>
+      {groups.map((group) => (
+        <div key={group.category || "_other"}>
+          {headed ? <h3 className="sign-design-group">{group.category || "More designs"}</h3> : null}
+          <div className="sign-designs">
+            {group.designs.map((design) => (
+              <DesignCard key={design.id} design={design} />
+            ))}
+          </div>
+        </div>
+      ))}
     </section>
   );
 }
@@ -53,7 +60,7 @@ function DesignCard({ design }: { design: SignDesign }) {
 
   return (
     <article className="sign-design">
-      <img src={design.image} alt={design.name} />
+      <img src={design.image} alt={design.name} loading="lazy" />
       <h3>{design.name}</h3>
       {sizes.length === 1 ? (
         <p>

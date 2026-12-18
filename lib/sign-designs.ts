@@ -14,8 +14,14 @@ export const SIGN_DESIGN_SLUG_PREFIX = "sign-design-";
 export const MIN_DESIGN_PRICE_CENTS = 50;
 
 const MAX_DESIGNS = 40;
+/** Designs kept in content/sign-designs.json. Larger, since they live in the repo, not the store document. */
+export const MAX_FILE_DESIGNS = 400;
 const MAX_SIZES = 8;
 const MAX_SIDE_IN = 108;
+
+/** The CNC plasma table cuts at most 24 × 32 in, in either direction. */
+export const TABLE_SHORT_IN = 24;
+export const TABLE_LONG_IN = 32;
 
 function text(value: unknown, max = 80): string {
   if (value == null) return "";
@@ -125,16 +131,17 @@ export function lookupDesignSize(
   return { design, size };
 }
 
-export function normalizeSignDesigns(raw: unknown): SignDesign[] {
+export function normalizeSignDesigns(raw: unknown, max = MAX_DESIGNS): SignDesign[] {
   if (!Array.isArray(raw)) return [];
   const used = new Set<string>();
   const designs: SignDesign[] = [];
-  for (let i = 0; i < raw.length && designs.length < MAX_DESIGNS; i += 1) {
+  for (let i = 0; i < raw.length && designs.length < max; i += 1) {
     const src = raw[i] && typeof raw[i] === "object" ? (raw[i] as Record<string, unknown>) : null;
     if (!src) continue;
     const name = text(src.name, 80);
     const image = imageUrl(src.image);
     if (!name && !image) continue;
+    const category = text(src.category, 60);
     const baseId = idPart(src.id, `design_${i + 1}`);
     let id = baseId;
     let n = 2;
@@ -168,8 +175,47 @@ export function normalizeSignDesigns(raw: unknown): SignDesign[] {
       id,
       name,
       image,
+      ...(category ? { category } : {}),
       sizes: sizes.length ? sizes : [{ id: "size_1", label: "", widthIn: 0, heightIn: 0, priceCents: 0 }],
     });
   }
   return designs;
+}
+
+/**
+ * Designs saved in Master Control first, then the ones kept in the repo file.
+ * A file design whose id is already used by a saved design is skipped, so a
+ * Master Control edit can never be shadowed by the file.
+ */
+export function mergeSignDesigns(saved: SignDesign[] | undefined, fromFile: SignDesign[] | undefined): SignDesign[] {
+  const out = [...(saved || [])];
+  const used = new Set(out.map((design) => design.id));
+  for (const design of fromFile || []) {
+    if (used.has(design.id)) continue;
+    used.add(design.id);
+    out.push(design);
+  }
+  return out;
+}
+
+/** True when a finished sign fits on the 24 × 32 in table, turned either way. */
+export function fitsTable(widthIn: number, heightIn: number): boolean {
+  if (!(widthIn > 0) || !(heightIn > 0)) return false;
+  const short = Math.min(widthIn, heightIn);
+  const long = Math.max(widthIn, heightIn);
+  return short <= TABLE_SHORT_IN && long <= TABLE_LONG_IN;
+}
+
+/** Ready-to-cut designs grouped by category, in first-seen order. Designs with no category come last. */
+export function groupDesigns(designs: SignDesign[]): { category: string; designs: SignDesign[] }[] {
+  const groups = new Map<string, SignDesign[]>();
+  for (const design of designs) {
+    const key = (design.category || "").trim();
+    const list = groups.get(key);
+    if (list) list.push(design);
+    else groups.set(key, [design]);
+  }
+  const named = [...groups.entries()].filter(([key]) => key).map(([category, list]) => ({ category, designs: list }));
+  const loose = groups.get("");
+  return loose ? [...named, { category: "", designs: loose }] : named;
 }
