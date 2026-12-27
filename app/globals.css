@@ -1749,4 +1749,6 @@ button.mc-stat { font: inherit; color: inherit; }
   .header-call-number { display: none; }
   .header-call-short { display: inline; }
 }
+.business-signs { padding: 18px; margin-bottom: 20px; }
 .business-signs h2 { margin-top: 4px; }
+.business-signs .section-kicker { margin-top: 0; }
