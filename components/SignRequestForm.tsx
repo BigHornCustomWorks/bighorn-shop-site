@@ -22,7 +22,7 @@ export function SignRequestForm({
   const [width, setWidth] = useState("12");
   const [height, setHeight] = useState("12");
   const [finishId, setFinishId] = useState(finishes[0]?.id || "");
-  const [fulfillment, setFulfillment] = useState<"pickup" | "ship">("ship");
+  const [fulfillment, setFulfillment] = useState<"pickup" | "ship">(pickupEnabled ? "pickup" : "ship");
   const [status, setStatus] = useState<"idle" | "sending" | "ok" | "err">("idle");
   const [message, setMessage] = useState("");
   const [payBusy, setPayBusy] = useState(false);
@@ -138,15 +138,6 @@ export function SignRequestForm({
 
       <fieldset className="sign-fulfill">
         <legend>How do you want it?</legend>
-        <label className="radio">
-          <input
-            type="radio"
-            name="how"
-            checked={fulfillment === "ship"}
-            onChange={() => setFulfillment("ship")}
-          />
-          Ship it
-        </label>
         {pickupEnabled ? (
           <label className="radio">
             <input
@@ -159,6 +150,15 @@ export function SignRequestForm({
             {pickupLabel ? ` — ${pickupLabel}` : ""}
           </label>
         ) : null}
+        <label className="radio">
+          <input
+            type="radio"
+            name="how"
+            checked={fulfillment === "ship"}
+            onChange={() => setFulfillment("ship")}
+          />
+          Ship it
+        </label>
       </fieldset>
 
       <div className="sign-price-box">

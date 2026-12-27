@@ -75,6 +75,13 @@ export function pageMeta({ title, description, path, image, imageAlt, noindex }:
   };
 }
 
+/** The shop's phone, shown in the header and footer and in the business data. */
+export const PHONE_DISPLAY = "307-223-7181";
+export const PHONE_TEL = "+13072237181";
+
+/** Google review link used when Master Control has none saved. */
+export const GOOGLE_REVIEW_URL = "https://g.page/r/CbSh6uJ17tZ-EAI/review";
+
 export const SERVICE_PAGES = [
   {
     slug: "welding-fabrication",
@@ -149,7 +156,7 @@ export function localBusinessJsonLd(site: { companyName: string; legalName: stri
       postalCode: "82801",
       addressCountry: "US",
     },
-    telephone: "+1-307-223-7181",
+    telephone: `+1-${PHONE_DISPLAY}`,
     // No openingHoursSpecification on purpose: the shop is at Clint's home and
     // visits are by appointment only, so no walk-in hours are published.
     sameAs: site.linkedinUrl ? [site.linkedinUrl] : undefined,

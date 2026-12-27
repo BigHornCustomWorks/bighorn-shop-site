@@ -4,7 +4,7 @@ import { PickupBanner } from "@/components/PickupBanner";
 import { SignDesigns } from "@/components/SignDesigns";
 import { SignShippingCalculator } from "@/components/SignShippingCalculator";
 import { SignsCustom } from "@/components/SignsCustom";
-import { pageMeta } from "@/lib/seo";
+import { PHONE_DISPLAY, PHONE_TEL, pageMeta } from "@/lib/seo";
 import { readStore, signCategoryDoors } from "@/lib/store";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -46,6 +46,23 @@ export default async function SignsPage() {
       <p className="lede">{signs.lede}</p>
       <PickupBanner enabled={pickupOn} label={store.site.pickupLabel} />
       {signs.note ? <p className="note">{signs.note}</p> : null}
+      <section className="card business-signs" style={{ marginTop: 20 }}>
+        <p className="section-kicker">For businesses</p>
+        <h2>Business and storefront signs</h2>
+        <p>
+          Storefront, office, ranch gate and logo signs cut from steel in Sheridan. Send your logo or wording and the
+          size, and you get a price and a proof before anything is cut.
+        </p>
+        <div className="hero-actions">
+          <a className="btn btn-bronze" href={signs.visible ? "#sign-request" : "/services#request"}>
+            Get a quote
+          </a>
+          <a className="btn" href={`tel:${PHONE_TEL}`}>
+            Call {PHONE_DISPLAY}
+          </a>
+        </div>
+      </section>
+
       <p>
         <a className="btn btn-ghost" href="#shipping-calculator">
           Sign shipping calculator ↓

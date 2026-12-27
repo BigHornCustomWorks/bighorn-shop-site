@@ -41,7 +41,7 @@ export default async function ServicesPage() {
         <article>
           <h2>Custom metal signs</h2>
           <p>
-            Plasma-cut signs up to 24×32 inches. Same-day proof when possible. Larger signs are quoted in sections.
+            Plasma-cut signs up to 24×30 inches. Same-day proof when possible. Larger signs are quoted in sections.
           </p>
         </article>
         <article>

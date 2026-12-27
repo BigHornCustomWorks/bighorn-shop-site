@@ -5,10 +5,8 @@ import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { safeUrl } from "@/lib/sanitize";
 import { useCart } from "./CartProvider";
-import { SERVICE_PAGES } from "@/lib/seo";
+import { GOOGLE_REVIEW_URL, PHONE_DISPLAY, PHONE_TEL, SERVICE_PAGES } from "@/lib/seo";
 import type { SiteCopy } from "@/lib/types";
-
-const GOOGLE_REVIEW_URL = "https://g.page/r/CbSh6uJ17tZ-EAI/review";
 
 export function Header({ site }: { site: SiteCopy }) {
   const { count } = useCart();
@@ -27,6 +25,15 @@ export function Header({ site }: { site: SiteCopy }) {
           </span>
         </Link>
         <div className="header-actions">
+          <a
+            className="header-call"
+            href={`tel:${PHONE_TEL}`}
+            aria-label={`Call Big Horn Custom Works at ${PHONE_DISPLAY}`}
+            onClick={() => setOpen(false)}
+          >
+            <span aria-hidden="true">☎</span> <span className="header-call-number">{PHONE_DISPLAY}</span>
+            <span className="header-call-short">Call</span>
+          </a>
           {isHome ? (
             <a
               className="header-review"
